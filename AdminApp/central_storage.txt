@@ -1,0 +1,14 @@
+on ENV add this variable
+UPLOAD_PATH="E:/shared/uploads"
+
+on config/filesystem.php add this disk
+'shared' => [
+            'driver' => 'local',
+            'root' => env('UPLOAD_PATH', storage_path('app/shared')),
+            'url' => env('APP_URL').'/shared',
+            'visibility' => 'public',
+            
+        ],
+
+        on CMD run
+        C:\Users\Webdev>mklink /d "E:\Ostad\Mod30\AdminApp\public\shared" "E:/shared/uploads"
